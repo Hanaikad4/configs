@@ -1,5 +1,20 @@
 # Perfil de PowerShell (compartido entre PowerShell 7 y Windows PowerShell 5)
 
+# ============================================================
+# PATH
+# ============================================================
+# Carpetas extra que se agregan al PATH solo en esta sesión.
+# Solo se agregan si existen y no están ya en el PATH.
+$extraPaths = @(
+    'C:\opencode'
+)
+
+foreach ($p in $extraPaths) {
+    if ((Test-Path $p) -and (($env:Path -split ';') -notcontains $p)) {
+        $env:Path = "$p;$env:Path"
+    }
+}
+
 # fnm: cambia la versión de Node automáticamente al entrar a una carpeta
 fnm env --use-on-cd | Out-String | Invoke-Expression
 

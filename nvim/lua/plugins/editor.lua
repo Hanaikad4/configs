@@ -33,4 +33,19 @@ return {
       { '<leader>t', function() Snacks.terminal.toggle() end, desc = 'Toggle terminal' },
     },
   },
+
+  -- AI autocomplete
+  {
+    'supermaven-inc/supermaven-nvim',
+    event = 'InsertEnter', -- opcional: lo carga recién al entrar a modo inserción
+    config = function()
+      require('supermaven-nvim').setup {
+        keymaps = {
+          accept_suggestion = '<Tab>',
+          clear_suggestion = '<C-]>',
+          accept_word = '<C-j>',
+        },
+      }
+    end,
+  },
 }
