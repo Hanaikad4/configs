@@ -15,12 +15,11 @@
   "editor.overviewRulerBorder": false,
   "editor.hideCursorInOverviewRuler": true,
   "editor.guides.indentation": false,
-  "editor.matchBrackets": false,
+  "editor.matchBrackets": "never",
   "editor.stickyScroll.enabled": false,
   "editor.unicodeHighlight.nonBasicASCII": false,
   "editor.occurrencesHighlight": "off",
   "editor.selectionHighlight": false,
-
   // ==========================================================================
   // WORKBENCH / WINDOW / ZEN MODE
   // ==========================================================================
@@ -67,24 +66,22 @@
     "quickInput.background": "#1e1e1ee6",
     "editor.lineHighlightBorder": "#00000000"
   },
-  "workbench.settings.applyToAllProfiles": ["codeium.enableCodeLens"],
-
+  "workbench.settings.applyToAllProfiles": [
+    "codeium.enableCodeLens"
+  ],
   "window.commandCenter": false,
   "window.menuBarVisibility": "compact",
   "window.titleBarStyle": "custom",
   "window.systemColorTheme": "dark",
   "window.autoDetectColorScheme": false,
   "window.zoomLevel": 3,
-
   "zenMode.hideLineNumbers": false,
   "zenMode.centerLayout": false,
   "zenMode.hideStatusBar": false,
   "zenMode.restore": false,
   "zenMode.hideActivityBar": false,
   "zenMode.fullScreen": false,
-
   "breadcrumbs.enabled": false,
-
   // ==========================================================================
   // FILES / EXPLORER / SECURITY
   // ==========================================================================
@@ -93,7 +90,6 @@
   },
   "explorer.confirmDelete": false,
   "security.workspace.trust.untrustedFiles": "open",
-
   // ==========================================================================
   // TERMINAL
   // ==========================================================================
@@ -102,12 +98,10 @@
   "terminal.integrated.env.windows": {},
   "terminal.integrated.env.linux": {},
   "terminal.integrated.gpuAcceleration": "off",
-
   "remote.autoForwardPortsSource": "hybrid",
   "remote.SSH.remotePlatform": {
     "ECOTURISMO": "linux"
   },
-
   // ==========================================================================
   // GIT / GITLENS / SCM
   // ==========================================================================
@@ -115,14 +109,12 @@
   "git.blame.editorDecoration.enabled": false,
   "git.blame.statusBarItem.enabled": false,
   "scm.experimental.showHistoryGraph": true,
-
   "gitlens.currentLine.enabled": false,
   "gitlens.hovers.currentLine.over": "line",
   "gitlens.codeLens.enabled": false,
   "gitlens.statusBar.enabled": false,
   "gitlens.hovers.enabled": false,
   "gitlens.keymap": "none",
-
   // ==========================================================================
   // PYTHON
   // ==========================================================================
@@ -130,12 +122,10 @@
   "python.languageServer": "Pylance",
   "python.analysis.typeCheckingMode": "standard",
   "notebook.formatOnSave.enabled": true,
-
   // ==========================================================================
   // JS / TS
   // ==========================================================================
   "js/ts.updateImportsOnFileMove.enabled": "always",
-
   // ==========================================================================
   // PRETTIER / ESLINT
   // ==========================================================================
@@ -143,8 +133,10 @@
   "prettier.embeddedLanguageFormatting": "off",
   "prettier.jsxSingleQuote": true,
   "prettier.singleQuote": true,
-  "prettier.documentSelectors": ["**/*.astro"],
-
+  "prettier.endOfLine": "auto",
+  "prettier.documentSelectors": [
+    "**/*.astro"
+  ],
   "eslint.enable": false,
   "eslint.probe": [
     "javascript",
@@ -156,30 +148,25 @@
     "markdown",
     "astro"
   ],
-
   // ==========================================================================
   // DIFF EDITOR
   // ==========================================================================
   "diffEditor.ignoreTrimWhitespace": false,
-
   // ==========================================================================
   // MARKDOWN
   // ==========================================================================
   "markdown-preview-enhanced.breakOnSingleNewLine": false,
-
   // ==========================================================================
   // LIVE SERVER / LIVE PREVIEW
   // ==========================================================================
   "liveServer.settings.donotVerifyTags": true,
   "livePreview.portNumber": 9999,
-
   // ==========================================================================
   // YAML SCHEMAS
   // ==========================================================================
   "yaml.schemas": {
     "file:///c%3A/Users/javie/.vscode/extensions/atlassian.atlascode-3.0.10/resources/schemas/pipelines-schema.json": "bitbucket-pipelines.yml"
   },
-
   // ==========================================================================
   // RUBY LSP
   // ==========================================================================
@@ -204,7 +191,6 @@
     "signatureHelp": true,
     "typeHierarchy": true
   },
-
   // ==========================================================================
   // TELEMETRÍA / RECOMENDACIONES
   // ==========================================================================
@@ -213,7 +199,6 @@
   "extensions.experimental.affinity": {
     "vscodevim.vim": 1
   },
-
   // ==========================================================================
   // AI / CHAT / AUTOCOMPLETADO (Copilot-like tools)
   // ==========================================================================
@@ -225,7 +210,6 @@
   "supermaven.enableJumpSuggestions": false,
   "supermaven.enableFixWithSupermaven": false,
   "console-ninja.featureSet": "Community",
-
   // ==========================================================================
   // VIM
   // ==========================================================================
@@ -238,22 +222,41 @@
   "vim.leader": "<space>",
   "vim.insertModeKeyBindings": [
     {
-      "before": ["j", "j"],
-      "after": ["<Esc>"]
+      "before": [
+        "j",
+        "j"
+      ],
+      "after": [
+        "<Esc>"
+      ]
     }
   ],
   "vim.normalModeKeyBindingsNonRecursive": [
     {
-      "before": ["<leader>", "d"],
-      "after": ["d", "d"]
+      "before": [
+        "<leader>",
+        "d"
+      ],
+      "after": [
+        "d",
+        "d"
+      ]
     },
     {
-      "before": ["<C-n>"],
-      "commands": [":nohl"]
+      "before": [
+        "<C-n>"
+      ],
+      "commands": [
+        ":nohl"
+      ]
     },
     {
-      "before": ["K"],
-      "commands": ["lineBreakInsert"],
+      "before": [
+        "K"
+      ],
+      "commands": [
+        "lineBreakInsert"
+      ],
       "silent": true
     }
   ],
@@ -263,7 +266,6 @@
     "<C-a>": false,
     "<C-f>": false
   },
-
   // ==========================================================================
   // PERSONALIZACIÓN VISUAL (Custom CSS / Vibrancy / GlassIt)
   // ==========================================================================
@@ -285,7 +287,6 @@
   "glassit.alpha": 240,
   "indenticator.width": 0.1,
   "indenticator.color.dark": "rgba(255, 255, 255, 0.1)",
-
   // ==========================================================================
   // OVERRIDES POR LENGUAJE
   // ==========================================================================

@@ -43,6 +43,11 @@ opt.updatetime = 250
 opt.timeoutlen = 400 -- time to complete key sequences like jj or <leader>...
 opt.confirm = true -- ask instead of failing when closing with unsaved changes
 
+-- Keep each file's line endings as they are on disk. Git (core.autocrlf = true) checks files
+-- out with CRLF, and a project's .editorconfig "end_of_line = lf" would otherwise open them
+-- in unix mode, showing ^M on every line and making gitsigns mark them all as changed.
+require('editorconfig').properties.end_of_line = nil
+
 -- Disable providers for plugins written in Python/Node/Ruby/Perl (unused).
 -- Without this, opening a .py file makes Neovim probe Python and fail with pyenv shims.
 vim.g.loaded_python3_provider = 0

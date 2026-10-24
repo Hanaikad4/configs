@@ -20,8 +20,8 @@ return {
       {
         '<leader>uf',
         function()
-          vim.g.disable_autoformat = not vim.g.disable_autoformat
-          vim.notify('Format on save: ' .. (vim.g.disable_autoformat and 'off' or 'on'))
+          vim.g.autoformat = not vim.g.autoformat
+          vim.notify('Format on save: ' .. (vim.g.autoformat and 'on' or 'off'))
         end,
         desc = 'Toggle format on save',
       },
@@ -45,8 +45,9 @@ return {
         -- Not listed (python, go, php...): falls back to the language server's formatter
       },
       default_format_opts = { lsp_format = 'fallback' },
+      -- Off by default: format manually with <leader>cf, or turn it on with <leader>uf
       format_on_save = function()
-        if vim.g.disable_autoformat then return end
+        if not vim.g.autoformat then return end
         return { timeout_ms = 2000 }
       end,
       formatters = {
@@ -62,6 +63,8 @@ return {
             '--jsx-single-quote',
             '--embedded-language-formatting',
             'off',
+            '--end-of-line',
+            'auto',
           },
         },
       },
