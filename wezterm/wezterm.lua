@@ -15,6 +15,9 @@ config.color_scheme = 'Kanagawa (Gogh)'
 
 config.font = wezterm.font_with_fallback {
   'Cascadia Code',
+  -- Iconos (nvim-web-devicons, etc.). La instala setup.ps1; la copia que trae
+  -- WezTerm 20240203 es antigua y le faltan glifos nuevos (p. ej. U+E8EB, yaml)
+  'Symbols Nerd Font Mono',
   'Consolas',
 }
 config.font_size = 20

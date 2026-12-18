@@ -101,6 +101,14 @@ $links = @(
     #    Type   = "File" }
 )
 
+# Fuentes a instalar (para todos los usuarios). Se descarga el .zip y se
+# instalan los .ttf que contiene; si una fuente ya está instalada, se omite.
+$fonts = @(
+    # Iconos de Nerd Fonts, usados como fallback en WezTerm (nvim-web-devicons, etc.)
+    @{ Name = "Symbols Nerd Font"
+       Url  = "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/NerdFontsSymbolsOnly.zip" }
+)
+
 # ============================================================
 # NO NECESITAS EDITAR NADA DE AQUÍ HACIA ABAJO
 # ============================================================
@@ -172,6 +180,60 @@ foreach ($link in $links) {
     } catch {
         Write-ErrMsg "No se pudo crear el link: $($_.Exception.Message)"
         Write-WarnMsg "Sugerencia: activa 'Modo de Desarrollador' o corre este script como Administrador"
+    }
+
+    Write-Host ""
+}
+
+# ============================================================
+# FUENTES
+# ============================================================
+
+Write-Host "=== Fuentes ===" -ForegroundColor Magenta
+
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+$ProgressPreference = 'SilentlyContinue'   # Invoke-WebRequest es muy lento con la barra de progreso
+Add-Type -AssemblyName System.Drawing
+
+$fontsDir    = Join-Path $env:WINDIR "Fonts"
+$fontsRegKey = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts"
+
+foreach ($font in $fonts) {
+
+    Write-Host "-> $($font.Name)" -ForegroundColor White
+
+    $tempDir = Join-Path $env:TEMP "dotfiles-font-$([guid]::NewGuid())"
+    New-Item -ItemType Directory -Path $tempDir -Force | Out-Null
+
+    try {
+        # 1. Descargar y descomprimir
+        $zipPath = Join-Path $tempDir "font.zip"
+        Invoke-WebRequest -Uri $font.Url -OutFile $zipPath -UseBasicParsing -ErrorAction Stop
+        Expand-Archive -Path $zipPath -DestinationPath $tempDir -Force
+
+        # 2. Instalar cada .ttf (copiar a C:\Windows\Fonts y registrarla)
+        foreach ($ttf in Get-ChildItem $tempDir -Filter *.ttf -Recurse) {
+            $dest = Join-Path $fontsDir $ttf.Name
+
+            if (Test-Path $dest) {
+                Write-Ok "$($ttf.Name) ya estaba instalada (se omite)"
+                continue
+            }
+
+            # Nombre de la familia, para la entrada del registro
+            $collection = New-Object System.Drawing.Text.PrivateFontCollection
+            $collection.AddFontFile($ttf.FullName)
+            $family = $collection.Families[0].Name
+            $collection.Dispose()
+
+            Copy-Item $ttf.FullName $dest -Force
+            New-ItemProperty -Path $fontsRegKey -Name "$family (TrueType)" -Value $ttf.Name -PropertyType String -Force | Out-Null
+            Write-Ok "$($ttf.Name) instalada ($family)"
+        }
+    } catch {
+        Write-ErrMsg "No se pudo instalar: $($_.Exception.Message)"
+    } finally {
+        Remove-Item $tempDir -Recurse -Force -ErrorAction SilentlyContinue
     }
 
     Write-Host ""
