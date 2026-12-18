@@ -205,7 +205,7 @@
   "chat.disableAIFeatures": true,
   "codeium.enableCodeLens": false,
   "supermaven.enable": {
-    "*": true
+    "*": false
   },
   "supermaven.enableJumpSuggestions": false,
   "supermaven.enableFixWithSupermaven": false,
